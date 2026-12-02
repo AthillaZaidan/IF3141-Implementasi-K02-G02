@@ -15,6 +15,8 @@
         "views/dasbor_views.xml",
         "views/rekap_bulanan_views.xml",
         "views/menus.xml",
+        "report/rekap_bulanan_report.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "application": True,
 }
