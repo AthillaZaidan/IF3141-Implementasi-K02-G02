@@ -69,6 +69,14 @@ class HitungStok(models.Model):
     perlu_persetujuan = fields.Boolean(string="Selisih > 10%", readonly=True, groups=GRUP_PELAPORAN)
     penyesuaian_ids = fields.One2many("wi.penyesuaian.stok", "hitung_id", string="Penyesuaian")
 
+    @api.depends("bahan_id", "tanggal_operasional")
+    def _compute_display_name(self):
+        for hitung in self:
+            hitung.display_name = "%s (%s)" % (
+                hitung.bahan_id.display_name or "",
+                hitung.tanggal_operasional or "",
+            )
+
     @api.constrains("jumlah_fisik")
     def _cek_jumlah_fisik(self):
         for hitung in self:
