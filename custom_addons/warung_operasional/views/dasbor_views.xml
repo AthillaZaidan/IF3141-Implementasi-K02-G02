@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wi_detail_penjualan_pivot" model="ir.ui.view">
+        <field name="name">wi.detail.penjualan.pivot</field>
+        <field name="model">wi.detail.penjualan</field>
+        <field name="arch" type="xml">
+            <pivot string="Penjualan per Menu">
+                <field name="menu_id" type="row"/>
+                <field name="tanggal_operasional" interval="day" type="col"/>
+                <field name="jumlah_terjual" type="measure"/>
+                <field name="nilai_penjualan" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_wi_detail_penjualan_graph" model="ir.ui.view">
+        <field name="name">wi.detail.penjualan.graph</field>
+        <field name="model">wi.detail.penjualan</field>
+        <field name="arch" type="xml">
+            <graph string="Penjualan per Menu" type="bar">
+                <field name="menu_id"/>
+                <field name="jumlah_terjual" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_wi_detail_penjualan_tree" model="ir.ui.view">
+        <field name="name">wi.detail.penjualan.tree</field>
+        <field name="model">wi.detail.penjualan</field>
+        <field name="arch" type="xml">
+            <tree string="Penjualan per Menu" create="0" edit="0" delete="0">
+                <field name="tanggal_operasional"/>
+                <field name="menu_id"/>
+                <field name="jam_transaksi"/>
+                <field name="jumlah_terjual" sum="Total"/>
+                <field name="nilai_penjualan" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_detail_penjualan_search" model="ir.ui.view">
+        <field name="name">wi.detail.penjualan.search</field>
+        <field name="model">wi.detail.penjualan</field>
+        <field name="arch" type="xml">
+            <search string="Penjualan per Menu">
+                <field name="menu_id"/>
+                <field name="tanggal_operasional"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_menu" string="Menu" context="{'group_by': 'menu_id'}"/>
+                    <filter name="group_tanggal" string="Tanggal" context="{'group_by': 'tanggal_operasional:day'}"/>
+                    <filter name="group_jam" string="Jam" context="{'group_by': 'jam_transaksi'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wi_penjualan_menu" model="ir.actions.act_window">
+        <field name="name">Penjualan per Menu</field>
+        <field name="res_model">wi.detail.penjualan</field>
+        <field name="view_mode">pivot,graph,tree</field>
+    </record>
+
+    <record id="view_wi_pemakaian_teoretis_pivot" model="ir.ui.view">
+        <field name="name">wi.pemakaian.teoretis.pivot</field>
+        <field name="model">wi.pemakaian.teoretis</field>
+        <field name="arch" type="xml">
+            <pivot string="Pemakaian Bahan">
+                <field name="bahan_id" type="row"/>
+                <field name="tanggal_operasional" interval="day" type="col"/>
+                <field name="jumlah" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_wi_pemakaian_teoretis_graph" model="ir.ui.view">
+        <field name="name">wi.pemakaian.teoretis.graph</field>
+        <field name="model">wi.pemakaian.teoretis</field>
+        <field name="arch" type="xml">
+            <graph string="Pemakaian Bahan" type="bar">
+                <field name="bahan_id"/>
+                <field name="jumlah" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_wi_pemakaian_teoretis_tree" model="ir.ui.view">
+        <field name="name">wi.pemakaian.teoretis.tree</field>
+        <field name="model">wi.pemakaian.teoretis</field>
+        <field name="arch" type="xml">
+            <tree string="Pemakaian Bahan" create="0" edit="0" delete="0">
+                <field name="tanggal_operasional"/>
+                <field name="bahan_id"/>
+                <field name="jumlah"/>
+                <field name="satuan_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_pemakaian_teoretis_search" model="ir.ui.view">
+        <field name="name">wi.pemakaian.teoretis.search</field>
+        <field name="model">wi.pemakaian.teoretis</field>
+        <field name="arch" type="xml">
+            <search string="Pemakaian Bahan">
+                <field name="bahan_id"/>
+                <field name="tanggal_operasional"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_bahan" string="Bahan" context="{'group_by': 'bahan_id'}"/>
+                    <filter name="group_tanggal" string="Tanggal" context="{'group_by': 'tanggal_operasional:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wi_pemakaian_bahan" model="ir.actions.act_window">
+        <field name="name">Pemakaian Bahan</field>
+        <field name="res_model">wi.pemakaian.teoretis</field>
+        <field name="view_mode">pivot,graph,tree</field>
+    </record>
+</odoo>
