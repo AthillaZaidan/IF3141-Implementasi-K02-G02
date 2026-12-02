@@ -8,6 +8,7 @@
     "depends": ["warung_insinyur", "stock", "purchase_stock", "mrp"],
     "data": [
         "security/security.xml",
+        "security/ir.model.access.csv",
     ],
     "application": True,
 }

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wi_impor_penjualan_impor,wi.impor.penjualan impor,model_wi_impor_penjualan,group_impor_penjualan,1,1,1,0
+access_wi_impor_penjualan_pelaporan,wi.impor.penjualan pelaporan,model_wi_impor_penjualan,warung_insinyur.group_pelaporan_operasional,1,0,0,0
+access_wi_detail_penjualan_impor,wi.detail.penjualan impor,model_wi_detail_penjualan,group_impor_penjualan,1,1,1,0
+access_wi_detail_penjualan_pelaporan,wi.detail.penjualan pelaporan,model_wi_detail_penjualan,warung_insinyur.group_pelaporan_operasional,1,0,0,0
+access_wi_pemakaian_teoretis_impor,wi.pemakaian.teoretis impor,model_wi_pemakaian_teoretis,group_impor_penjualan,1,1,1,0
+access_wi_pemakaian_teoretis_pelaporan,wi.pemakaian.teoretis pelaporan,model_wi_pemakaian_teoretis,warung_insinyur.group_pelaporan_operasional,1,0,0,0
