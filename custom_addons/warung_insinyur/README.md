@@ -40,9 +40,4 @@ Install pada database kosong. Modul membuat saldo awal stok dan menjalankan data
 
 ## Impor penjualan harian (FR-06, FR-07)
 
-1. Inventaris › Operasi › Transfer › Pengiriman › ikon gerigi › **Impor record**, unggah CSV dengan format `sample/penjualan_2026-11-20.csv`.
-2. Kolom `id` berisi `penjualan_<tanggal>`. Impor ulang tanggal yang sama ditolak sehingga data tidak tergandakan (QR-1).
-3. Nama menu di berkas harus sama dengan nama menu di Odoo. Nama yang tidak dikenal (contoh `sample/penjualan_2026-11-21_galat.csv`) ditolak dengan pesan galat.
-4. Buka transfer hasil impor › **Tandai sebagai Akan Dilakukan**: setiap menu terurai menjadi bahan sesuai BoM kit (pemakaian teoretis) › **Validasi**: stok bahan berkurang.
-
-Nama bahan dan nama menu harus berbeda (mis. bahan "Mi Instan Indomie Goreng (bungkus)" vs menu "Indomie Goreng"), karena impor mencari produk berdasarkan nama.
+Impor penjualan, pemakaian teoretis, hitung stok, laporan selisih, dan rekap bulanan ditangani modul custom `warung_operasional`. Lihat `custom_addons/warung_operasional/README.md` untuk templat berkas dan cara pakainya. Berkas contoh yang lama di folder `sample/` modul ini memakai format *Impor record* bawaan Odoo dan tidak dipakai lagi oleh alur utama.
