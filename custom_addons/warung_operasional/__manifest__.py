@@ -9,6 +9,12 @@
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
+        "views/impor_penjualan_views.xml",
+        "views/hitung_stok_views.xml",
+        "views/penyesuaian_stok_views.xml",
+        "views/dasbor_views.xml",
+        "views/rekap_bulanan_views.xml",
+        "views/menus.xml",
     ],
     "application": True,
 }
