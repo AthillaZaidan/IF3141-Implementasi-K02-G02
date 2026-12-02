@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 GRUP_PENYETUJU = "warung_operasional.group_penyetuju_penyesuaian"
@@ -31,6 +31,14 @@ class PenyesuaianStok(models.Model):
     )
     disetujui_oleh = fields.Many2one("res.users", string="Diproses Oleh", readonly=True)
     waktu_persetujuan = fields.Datetime(string="Waktu Persetujuan", readonly=True)
+
+    @api.depends("bahan_id", "tanggal_operasional")
+    def _compute_display_name(self):
+        for penyesuaian in self:
+            penyesuaian.display_name = "%s (%s)" % (
+                penyesuaian.bahan_id.display_name or "",
+                penyesuaian.tanggal_operasional or "",
+            )
 
     def ajukan(self, hitung):
         return self.create({"hitung_id": hitung.id, "jumlah_koreksi": hitung.selisih})
