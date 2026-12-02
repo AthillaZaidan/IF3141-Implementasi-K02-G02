@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_wi_rekap_bulanan" model="ir.actions.report">
+        <field name="name">Rekap Bulanan (PDF)</field>
+        <field name="model">wi.rekap.bulanan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">warung_operasional.report_rekap_bulanan</field>
+        <field name="report_file">warung_operasional.report_rekap_bulanan</field>
+        <field name="print_report_name">'Rekap Bulanan Warung Insinyur'</field>
+        <field name="binding_model_id" ref="model_wi_rekap_bulanan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_rekap_bulanan">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <h2>Rekap Bulanan Pemakaian Bahan dan Selisih Stok</h2>
+                <p>Warung Insinyur. Pemakaian bersifat teoretis dari penjualan POS yang diimpor.</p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Bulan</th>
+                            <th>Bahan</th>
+                            <th>Satuan</th>
+                            <th class="text-end">Pemakaian Teoretis</th>
+                            <th class="text-end">Penerimaan</th>
+                            <th class="text-end">Selisih Stok</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="docs" t-as="baris">
+                            <td><span t-field="baris.bulan" t-options="{'format': 'MM-yyyy'}"/></td>
+                            <td><span t-field="baris.bahan_id.display_name"/></td>
+                            <td><span t-field="baris.satuan_id.name"/></td>
+                            <td class="text-end"><span t-field="baris.pemakaian_teoretis"/></td>
+                            <td class="text-end"><span t-field="baris.penerimaan"/></td>
+                            <td class="text-end"><span t-field="baris.selisih_stok"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>
