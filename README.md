@@ -40,8 +40,8 @@ Prasyarat: Docker (Docker Desktop di Windows atau macOS) dan Git. Port 8069 haru
 ### Langkah 1. Ambil kode dan siapkan `.env`
 
 ```bash
-git clone https://github.com/AthillaZaidan/IF3141-odoo-K02-G02.git
-cd IF3141-odoo-K02-G02
+git clone https://github.com/AthillaZaidan/IF3141-Implementasi-K02-G02.git
+cd IF3141-Implementasi-K02-G02
 cp .env.example .env
 ```
 
