@@ -50,6 +50,5 @@
         <field name="name">Rekap Bulanan</field>
         <field name="res_model">wi.rekap.bulanan</field>
         <field name="view_mode">tree,pivot</field>
-        <field name="context">{'search_default_group_bulan': 1}</field>
     </record>
 </odoo>
