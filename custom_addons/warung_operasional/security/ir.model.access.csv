@@ -10,3 +10,4 @@ access_wi_hitung_stok_pelaporan,wi.hitung.stok pelaporan,model_wi_hitung_stok,wa
 access_wi_hitung_stok_penyetuju,wi.hitung.stok penyetuju,model_wi_hitung_stok,group_penyetuju_penyesuaian,1,1,1,0
 access_wi_penyesuaian_stok_pelaporan,wi.penyesuaian.stok pelaporan,model_wi_penyesuaian_stok,warung_insinyur.group_pelaporan_operasional,1,0,0,0
 access_wi_penyesuaian_stok_penyetuju,wi.penyesuaian.stok penyetuju,model_wi_penyesuaian_stok,group_penyetuju_penyesuaian,1,1,0,0
+access_wi_rekap_bulanan_pelaporan,wi.rekap.bulanan pelaporan,model_wi_rekap_bulanan,warung_insinyur.group_pelaporan_operasional,1,0,0,0
