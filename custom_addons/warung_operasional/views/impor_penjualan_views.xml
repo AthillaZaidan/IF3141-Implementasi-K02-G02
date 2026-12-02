@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wi_impor_penjualan_form" model="ir.ui.view">
+        <field name="name">wi.impor.penjualan.form</field>
+        <field name="model">wi.impor.penjualan</field>
+        <field name="arch" type="xml">
+            <form string="Impor Penjualan">
+                <header>
+                    <button name="action_impor" string="Impor" type="object" class="btn-primary" invisible="status != 'draf'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draf,berhasil"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="status != 'ditolak'">
+                        Impor ditolak. Tidak ada data penjualan yang tersimpan. Perbaiki berkas, lalu buat impor baru.
+                    </div>
+                    <group>
+                        <group string="Berkas">
+                            <field name="berkas" filename="nama_berkas" readonly="status != 'draf'"/>
+                            <field name="nama_berkas" invisible="1"/>
+                            <field name="tanggal_operasional" string="Tanggal Operasional" invisible="status == 'draf'"/>
+                            <field name="waktu_unggah"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Hasil">
+                            <field name="jumlah_baris_berhasil" invisible="status == 'draf'"/>
+                            <field name="jumlah_baris_galat" invisible="status == 'draf'"/>
+                            <field name="total_nilai" invisible="status != 'berhasil'"/>
+                            <field name="picking_id" invisible="status != 'berhasil'"/>
+                        </group>
+                    </group>
+                    <group string="Pesan Galat" invisible="status != 'ditolak'">
+                        <field name="pesan_galat" nolabel="1"/>
+                    </group>
+                    <notebook invisible="status != 'berhasil'">
+                        <page string="Detail Penjualan" name="detail">
+                            <field name="detail_ids" readonly="1">
+                                <tree>
+                                    <field name="menu_id"/>
+                                    <field name="jumlah_terjual"/>
+                                    <field name="nilai_penjualan"/>
+                                    <field name="waktu_transaksi"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Pemakaian Bahan Teoretis" name="pemakaian">
+                            <field name="pemakaian_ids" readonly="1">
+                                <tree>
+                                    <field name="bahan_id"/>
+                                    <field name="jumlah"/>
+                                    <field name="satuan_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wi_impor_penjualan_tree" model="ir.ui.view">
+        <field name="name">wi.impor.penjualan.tree</field>
+        <field name="model">wi.impor.penjualan</field>
+        <field name="arch" type="xml">
+            <tree string="Impor Penjualan" decoration-danger="status == 'ditolak'" decoration-success="status == 'berhasil'">
+                <field name="tanggal_operasional"/>
+                <field name="nama_berkas"/>
+                <field name="waktu_unggah"/>
+                <field name="user_id"/>
+                <field name="jumlah_baris_berhasil"/>
+                <field name="jumlah_baris_galat"/>
+                <field name="total_nilai"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_impor_penjualan_search" model="ir.ui.view">
+        <field name="name">wi.impor.penjualan.search</field>
+        <field name="model">wi.impor.penjualan</field>
+        <field name="arch" type="xml">
+            <search string="Impor Penjualan">
+                <field name="nama_berkas"/>
+                <field name="tanggal_operasional"/>
+                <filter name="berhasil" string="Berhasil" domain="[('status', '=', 'berhasil')]"/>
+                <filter name="ditolak" string="Ditolak" domain="[('status', '=', 'ditolak')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_tanggal" string="Tanggal Operasional" context="{'group_by': 'tanggal_operasional:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wi_impor_penjualan" model="ir.actions.act_window">
+        <field name="name">Impor Penjualan</field>
+        <field name="res_model">wi.impor.penjualan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada impor penjualan</p>
+            <p>Klik Baru, unggah berkas CSV penjualan harian dari POS, lalu klik Impor.</p>
+        </field>
+    </record>
+</odoo>
