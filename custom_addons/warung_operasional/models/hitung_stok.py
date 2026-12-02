@@ -26,13 +26,16 @@ class HitungStok(models.Model):
         string="Bahan",
         required=True,
         index=True,
-        domain="[('categ_id.name', '=', 'Bahan Baku')]",
+        domain=lambda self: [("categ_id", "=", self.env.ref("warung_insinyur.categ_bahan").id)],
     )
     lokasi_id = fields.Many2one(
         "stock.location",
         string="Lokasi",
         required=True,
-        domain="[('usage', '=', 'internal'), ('location_id.name', '=', 'Stock')]",
+        domain=lambda self: [
+            ("usage", "=", "internal"),
+            ("location_id", "=", self.env.ref("stock.stock_location_stock").id),
+        ],
     )
     tanggal_operasional = fields.Date(
         string="Tanggal Operasional", required=True, default=_tanggal_operasional_awal, index=True
