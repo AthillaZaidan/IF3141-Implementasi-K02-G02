@@ -80,7 +80,7 @@ Kolom: Feature-ID, Nama Fitur, SRS-ID, *Functional Requirements*, Operasi yang D
 | F-13 | Mengelola Akun dan Hak Akses | FR-13 | Membuat, mengubah, mengarsipkan akun; mengatur hak akses per peran; masuk ke sistem |
 | F-14 | Menyetujui Penyesuaian Stok | FR-04, FR-08 | Menyetujui atau menolak penyesuaian dengan selisih > 10% |
 
-Kolom yang bergantung pada pengerjaan satu baris per FR: F-14 memakai dua SRS-ID, tulis dua baris atau gabung sesuai gaya M3.
+F-14 memakai dua SRS-ID (FR-04 dan FR-08). Tulis sebagai dua baris atau satu baris dengan dua ID, pilih satu gaya dan konsisten.
 
 ### Tabel 1.2 Pemetaan Fitur dan *Use Case*
 
