@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wi_rekap_bulanan_tree" model="ir.ui.view">
+        <field name="name">wi.rekap.bulanan.tree</field>
+        <field name="model">wi.rekap.bulanan</field>
+        <field name="arch" type="xml">
+            <tree string="Rekap Bulanan" create="0" edit="0" delete="0">
+                <field name="bulan"/>
+                <field name="bahan_id"/>
+                <field name="kategori_id"/>
+                <field name="satuan_id"/>
+                <field name="pemakaian_teoretis" sum="Total"/>
+                <field name="penerimaan" sum="Total"/>
+                <field name="selisih_stok" sum="Total"/>
+                <field name="jumlah_hitung"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_rekap_bulanan_pivot" model="ir.ui.view">
+        <field name="name">wi.rekap.bulanan.pivot</field>
+        <field name="model">wi.rekap.bulanan</field>
+        <field name="arch" type="xml">
+            <pivot string="Rekap Bulanan">
+                <field name="bahan_id" type="row"/>
+                <field name="bulan" interval="month" type="col"/>
+                <field name="pemakaian_teoretis" type="measure"/>
+                <field name="selisih_stok" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_wi_rekap_bulanan_search" model="ir.ui.view">
+        <field name="name">wi.rekap.bulanan.search</field>
+        <field name="model">wi.rekap.bulanan</field>
+        <field name="arch" type="xml">
+            <search string="Rekap Bulanan">
+                <field name="bahan_id"/>
+                <field name="kategori_id"/>
+                <filter name="bulan_ini" string="Bulan Ini" domain="[('bulan', '=', context_today().strftime('%Y-%m-01'))]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_bulan" string="Bulan" context="{'group_by': 'bulan:month'}"/>
+                    <filter name="group_bahan" string="Bahan" context="{'group_by': 'bahan_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wi_rekap_bulanan" model="ir.actions.act_window">
+        <field name="name">Rekap Bulanan</field>
+        <field name="res_model">wi.rekap.bulanan</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="context">{'search_default_group_bulan': 1}</field>
+    </record>
+</odoo>
