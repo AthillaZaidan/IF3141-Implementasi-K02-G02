@@ -28,9 +28,8 @@
                             <field name="picking_id" invisible="status != 'berhasil'"/>
                         </group>
                     </group>
-                    <group string="Pesan Galat" invisible="status != 'ditolak'">
-                        <field name="pesan_galat" nolabel="1"/>
-                    </group>
+                    <separator string="Pesan Galat" invisible="status != 'ditolak'"/>
+                    <field name="pesan_galat" nolabel="1" invisible="status != 'ditolak'"/>
                     <notebook invisible="status != 'berhasil'">
                         <page string="Detail Penjualan" name="detail">
                             <field name="detail_ids" readonly="1">
