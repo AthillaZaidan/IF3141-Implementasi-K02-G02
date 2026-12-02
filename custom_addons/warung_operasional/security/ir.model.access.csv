@@ -5,3 +5,8 @@ access_wi_detail_penjualan_impor,wi.detail.penjualan impor,model_wi_detail_penju
 access_wi_detail_penjualan_pelaporan,wi.detail.penjualan pelaporan,model_wi_detail_penjualan,warung_insinyur.group_pelaporan_operasional,1,0,0,0
 access_wi_pemakaian_teoretis_impor,wi.pemakaian.teoretis impor,model_wi_pemakaian_teoretis,group_impor_penjualan,1,1,1,0
 access_wi_pemakaian_teoretis_pelaporan,wi.pemakaian.teoretis pelaporan,model_wi_pemakaian_teoretis,warung_insinyur.group_pelaporan_operasional,1,0,0,0
+access_wi_hitung_stok_hitung,wi.hitung.stok hitung,model_wi_hitung_stok,group_hitung_stok,1,0,1,0
+access_wi_hitung_stok_pelaporan,wi.hitung.stok pelaporan,model_wi_hitung_stok,warung_insinyur.group_pelaporan_operasional,1,0,0,0
+access_wi_hitung_stok_penyetuju,wi.hitung.stok penyetuju,model_wi_hitung_stok,group_penyetuju_penyesuaian,1,1,1,0
+access_wi_penyesuaian_stok_pelaporan,wi.penyesuaian.stok pelaporan,model_wi_penyesuaian_stok,warung_insinyur.group_pelaporan_operasional,1,0,0,0
+access_wi_penyesuaian_stok_penyetuju,wi.penyesuaian.stok penyetuju,model_wi_penyesuaian_stok,group_penyetuju_penyesuaian,1,1,0,0
