@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_warung_root" name="Warung Insinyur" sequence="5" web_icon="stock,static/description/icon.png"/>
+
+    <menuitem id="menu_wi_impor_penjualan" name="Impor Penjualan" parent="menu_warung_root" action="action_wi_impor_penjualan" sequence="10" groups="group_impor_penjualan"/>
+    <menuitem id="menu_wi_hitung_stok" name="Hitung Stok" parent="menu_warung_root" action="action_wi_hitung_stok" sequence="20" groups="group_hitung_stok"/>
+    <menuitem id="menu_wi_penyesuaian" name="Persetujuan Penyesuaian" parent="menu_warung_root" action="action_wi_penyesuaian_stok" sequence="30" groups="group_penyetuju_penyesuaian"/>
+
+    <menuitem id="menu_wi_pelaporan" name="Pelaporan" parent="menu_warung_root" sequence="40" groups="warung_insinyur.group_pelaporan_operasional"/>
+    <menuitem id="menu_wi_laporan_selisih" name="Laporan Selisih Stok" parent="menu_wi_pelaporan" action="action_wi_laporan_selisih" sequence="10"/>
+    <menuitem id="menu_wi_penjualan_menu" name="Penjualan per Menu" parent="menu_wi_pelaporan" action="action_wi_penjualan_menu" sequence="20"/>
+    <menuitem id="menu_wi_pemakaian_bahan" name="Pemakaian Bahan" parent="menu_wi_pelaporan" action="action_wi_pemakaian_bahan" sequence="30"/>
+    <menuitem id="menu_wi_rekap_bulanan" name="Rekap Bulanan" parent="menu_wi_pelaporan" action="action_wi_rekap_bulanan" sequence="40"/>
+</odoo>
