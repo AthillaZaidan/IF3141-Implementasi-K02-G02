@@ -5,7 +5,7 @@ description: Gambaran proyek Warung Insinyur (IF3141 K02-G02), pembagian kerja M
 
 # Panduan umum Milestone 5
 
-Baca ini dulu. Skill lain (`m5-dokumen-dan-video`, `m5-revisi-akbar`) mengandalkan isinya. Semua langkah di sini bisa dikerjakan manual tanpa Claude Code.
+Baca ini dulu. Skill peran (`m5-dokumen-1-fitur`, `m5-dokumen-2-penggunaan`, `m5-dokumen-3-pemetaan`, `m5-demo-dan-slide`, `m5-revisi-akbar`) mengandalkan isinya. Semua langkah di sini bisa dikerjakan manual tanpa Claude Code.
 
 ## Proyek dalam satu paragraf
 
@@ -16,12 +16,15 @@ Kelompok G02 kelas K02 (IF3141 Sistem Informasi) membangun **Sistem Pengelolaan 
 | Orang | Tugas |
 |---|---|
 | **Pengembang aplikasi** (Athilla) | Aplikasi, repositori, README, tes. Sudah selesai |
-| **M5-1** | Dokumen M5 fitur F-01, F-02, F-03, F-09, F-10, lalu **slide presentasi** |
-| **M5-2** | Dokumen M5 fitur F-04, F-05, F-06, F-07, F-14, lalu **rekaman dan penyuntingan video demo** |
-| **M5-3** | Dokumen M5 fitur F-08, F-11, F-12, F-13, lalu **perakitan dokumen M5** (Tabel 1.1 sampai 1.3, cover, daftar isi, PDF), **video presentasi**, penggabungan video, unggah YouTube |
-| **Revisi akbar** | Merevisi M1 sampai M4 dan menggabungkan PDF. Lihat skill `m5-revisi-akbar` |
+| **Dokumen-1** | Dokumen M5 bab I.1 Fitur (14 narasi) dan Lampiran. Skill `m5-dokumen-1-fitur` |
+| **Dokumen-2** | Dokumen M5 bab I.2 Cara Penggunaan (langkah dan gambar 14 fitur). Skill `m5-dokumen-2-penggunaan` |
+| **Dokumen-3** | Dokumen M5 bab I.3 sampai I.5 (Tabel 1.1 sampai 1.3) dan perakitan dokumen menjadi PDF. Skill `m5-dokumen-3-pemetaan` |
+| **Demo-dan-Slide** | Salindia presentasi, video demo, video presentasi, penggabungan video, unggah YouTube. Skill `m5-demo-dan-slide` |
+| **Revisi akbar** | Merevisi M1 sampai M4 dan menggabungkan PDF. Skill `m5-revisi-akbar` |
 
-Pembagian ini usulan. Tukar peran boleh asal semua fitur dan semua deliverable punya satu penanggung jawab. Setiap anggota mengisi Log Activity dan Form Asistensinya sendiri.
+Pembagian ini usulan. Tukar peran boleh asal semua bagian dan semua deliverable punya satu penanggung jawab. Setiap anggota mengisi Log Activity dan Form Asistensinya sendiri.
+
+Nomor gambar dokumen M5: Dokumen-1 memakai Gambar 1.1 sampai 1.14, Dokumen-2 mulai dari 1.15. Koordinasikan agar tidak bentrok.
 
 ## Aturan kerja
 
