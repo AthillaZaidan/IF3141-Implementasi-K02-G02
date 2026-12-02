@@ -117,5 +117,13 @@ class HitungStok(models.Model):
                 "inventory_quantity": self.jumlah_fisik,
             }
         )
-        kuantitas.with_context(inventory_name=_("Hitung stok closing %s", self.tanggal_operasional)).action_apply_inventory()
+        koreksi = kuantitas.inventory_diff_quantity
+        if koreksi:
+            lokasi_inventaris = self.bahan_id.with_company(kuantitas.company_id).property_stock_inventory
+            asal, tujuan = (lokasi_inventaris, kuantitas.location_id) if koreksi > 0 else (kuantitas.location_id, lokasi_inventaris)
+            nilai = kuantitas.with_context(
+                inventory_name=_("Hitung stok closing %s", self.tanggal_operasional)
+            )._get_inventory_move_values(abs(koreksi), asal, tujuan)
+            self.env["stock.move"].sudo().with_context(inventory_mode=False).create(nilai)._action_done()
+        kuantitas.action_clear_inventory_quantity()
         self.write({"status": "diperbarui"})
