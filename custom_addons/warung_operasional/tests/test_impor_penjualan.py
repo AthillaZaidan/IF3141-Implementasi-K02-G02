@@ -113,7 +113,7 @@ class TestImporPenjualan(DasarWarung):
         self.assertEqual(impor.status, "berhasil")
         self.assertAlmostEqual(self.stok("bhn_kornet"), 0.8 - 3, places=4)
         gudang = self.env.ref("stock.stock_location_stock")
-        self.assertEqual(self.bahan("bhn_kornet").with_context(location=gudang.id).qty_available, 0.8 - 3)
+        self.assertAlmostEqual(self.bahan("bhn_kornet").with_context(location=gudang.id).qty_available, 0.8 - 3, places=4)
 
     def test_waktu_transaksi_disimpan_dalam_utc_dan_jam_wib(self):
         impor = self.impor_dari_sampel("penjualan_2026-11-20.csv")
