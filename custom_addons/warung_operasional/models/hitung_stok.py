@@ -1,13 +1,14 @@
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 AMBANG_TANDAI = 2.0
 AMBANG_PERSETUJUAN = 10.0
 SELISIH_WIB = timedelta(hours=7)
 BATAS_JAM_HARI_OPERASIONAL = 3
 GRUP_PELAPORAN = "warung_insinyur.group_pelaporan_operasional"
+GRUP_PENYETUJU = "warung_operasional.group_penyetuju_penyesuaian"
 
 
 class HitungStok(models.Model):
@@ -80,6 +81,11 @@ class HitungStok(models.Model):
         for hitung in hitungan:
             hitung.sudo().simpan_hitung()
         return hitungan
+
+    def write(self, vals):
+        if not self.env.su and not self.env.user.has_group(GRUP_PENYETUJU):
+            raise AccessError(_("Hasil hitung stok tidak dapat diubah setelah disimpan."))
+        return super().write(vals)
 
     def hitung_persen_selisih(self, tercatat, fisik):
         if tercatat:
