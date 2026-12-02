@@ -100,7 +100,7 @@ Rincian lengkap dan alasan ada di `docs/perubahan-terhadap-m4.md`. Ringkasan per
 Terbaca dari berkas Word TOR di folder M1 (periksa apakah versi yang dikumpulkan masih sama). TOR tidak masuk daftar "yang sudah direvisi" di panduan, jadi konsultasikan dengan asisten apakah boleh dikoreksi sebelum digabung:
 
 - Bagian perjanjian kerahasiaan masih berisi placeholder: `Tim Peneliti KXX-GYY`, `[tanggal bulan tahun]` (dua kali), dan `[kota]`.
-- Tertulis "tahun akademik 2025/2026 semester 2", sedangkan tugas besar ini semester 5 tahun akademik 2026/2027.
+- Tertulis "tahun akademik 2025/2026 semester 2 (dua)". Yang benar tahun akademik 2026/2027 Semester 1.
 - Salah ketik: "Supervisor Operasionaldari dan oleh karena itu" (kurang spasi dan kata).
 
 ## Daftar periksa sebelum menyerahkan
