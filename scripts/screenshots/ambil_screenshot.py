@@ -67,6 +67,7 @@ class Pengambil:
         kolom.click()
         kolom.fill(teks)
         self.halaman.locator(".o-autocomplete--dropdown-item", has_text=teks).first.click()
+        self.halaman.wait_for_selector(".o-autocomplete--dropdown-menu", state="detached", timeout=10000)
 
     def hitung(self, bahan, lokasi, jumlah, tanggal, catatan=None):
         self.buka_aksi("warung_operasional.action_wi_hitung_stok", "form")
@@ -107,7 +108,6 @@ def jalankan(basis, db, keluar):
 
         a.masuk("headstore")
         a.buka_aksi("warung_operasional.action_wi_laporan_selisih")
-        a.halaman.get_by_role("button", name="Hapus semua").click() if a.halaman.locator(".o_facet_remove").count() else None
         a.foto("F09-01-laporan-selisih")
         a.buka_menu_aplikasi("F13-04-aplikasi-headstore")
 
