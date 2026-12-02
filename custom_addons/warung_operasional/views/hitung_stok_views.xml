@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wi_hitung_stok_form" model="ir.ui.view">
+        <field name="name">wi.hitung.stok.form</field>
+        <field name="model">wi.hitung.stok</field>
+        <field name="arch" type="xml">
+            <form string="Hitung Stok Closing">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="diperbarui,menunggu"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Hasil Hitung">
+                            <field name="tanggal_operasional" readonly="id"/>
+                            <field name="bahan_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="lokasi_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="jumlah_fisik" readonly="id"/>
+                            <field name="satuan_id"/>
+                            <field name="catatan" readonly="id"/>
+                            <field name="user_id"/>
+                            <field name="waktu_hitung"/>
+                        </group>
+                        <group string="Perbandingan" groups="warung_insinyur.group_pelaporan_operasional">
+                            <field name="stok_tercatat"/>
+                            <field name="selisih"/>
+                            <field name="persen_selisih" widget="float" digits="[16, 2]"/>
+                            <field name="ditandai"/>
+                            <field name="perlu_persetujuan"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wi_hitung_stok_input_tree" model="ir.ui.view">
+        <field name="name">wi.hitung.stok.input.tree</field>
+        <field name="model">wi.hitung.stok</field>
+        <field name="arch" type="xml">
+            <tree string="Hitung Stok Closing">
+                <field name="tanggal_operasional"/>
+                <field name="bahan_id"/>
+                <field name="lokasi_id"/>
+                <field name="jumlah_fisik"/>
+                <field name="satuan_id"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_hitung_stok_laporan_tree" model="ir.ui.view">
+        <field name="name">wi.hitung.stok.laporan.tree</field>
+        <field name="model">wi.hitung.stok</field>
+        <field name="arch" type="xml">
+            <tree string="Laporan Selisih Stok" decoration-danger="perlu_persetujuan" decoration-warning="ditandai and not perlu_persetujuan">
+                <field name="tanggal_operasional"/>
+                <field name="bahan_id"/>
+                <field name="lokasi_id"/>
+                <field name="stok_tercatat"/>
+                <field name="jumlah_fisik"/>
+                <field name="selisih"/>
+                <field name="persen_selisih" digits="[16, 2]"/>
+                <field name="ditandai" column_invisible="1"/>
+                <field name="perlu_persetujuan" column_invisible="1"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wi_hitung_stok_pivot" model="ir.ui.view">
+        <field name="name">wi.hitung.stok.pivot</field>
+        <field name="model">wi.hitung.stok</field>
+        <field name="arch" type="xml">
+            <pivot string="Selisih Stok">
+                <field name="bahan_id" type="row"/>
+                <field name="tanggal_operasional" interval="day" type="col"/>
+                <field name="selisih" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_wi_hitung_stok_search" model="ir.ui.view">
+        <field name="name">wi.hitung.stok.search</field>
+        <field name="model">wi.hitung.stok</field>
+        <field name="arch" type="xml">
+            <search string="Hitung Stok">
+                <field name="bahan_id"/>
+                <field name="lokasi_id"/>
+                <field name="tanggal_operasional"/>
+                <filter name="ditandai" string="Selisih &gt; 2%" domain="[('ditandai', '=', True)]"/>
+                <filter name="perlu_persetujuan" string="Selisih &gt; 10%" domain="[('perlu_persetujuan', '=', True)]"/>
+                <filter name="menunggu" string="Menunggu Tinjauan" domain="[('status', '=', 'menunggu')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_bahan" string="Bahan" context="{'group_by': 'bahan_id'}"/>
+                    <filter name="group_lokasi" string="Lokasi" context="{'group_by': 'lokasi_id'}"/>
+                    <filter name="group_tanggal" string="Tanggal Operasional" context="{'group_by': 'tanggal_operasional:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wi_hitung_stok" model="ir.actions.act_window">
+        <field name="name">Hitung Stok</field>
+        <field name="res_model">wi.hitung.stok</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_wi_hitung_stok_input_tree')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_wi_hitung_stok_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada hasil hitung stok</p>
+            <p>Klik Baru untuk memasukkan jumlah fisik bahan saat closing.</p>
+        </field>
+    </record>
+
+    <record id="action_wi_laporan_selisih" model="ir.actions.act_window">
+        <field name="name">Laporan Selisih Stok</field>
+        <field name="res_model">wi.hitung.stok</field>
+        <field name="view_mode">tree,pivot,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_wi_hitung_stok_laporan_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_wi_hitung_stok_pivot')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_wi_hitung_stok_form')})]"/>
+        <field name="context">{'search_default_ditandai': 1}</field>
+    </record>
+</odoo>
