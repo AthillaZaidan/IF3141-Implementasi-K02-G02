@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_impor_penjualan" model="res.groups">
+        <field name="name">Impor Penjualan</field>
+        <field name="category_id" ref="warung_insinyur.module_category_warung_insinyur"/>
+        <field name="users" eval="[(4, ref('warung_insinyur.user_kasir')), (4, ref('warung_insinyur.user_supervisor')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="group_hitung_stok" model="res.groups">
+        <field name="name">Hitung Stok</field>
+        <field name="category_id" ref="warung_insinyur.module_category_warung_insinyur"/>
+        <field name="users" eval="[(4, ref('warung_insinyur.user_pj_stok')), (4, ref('warung_insinyur.user_supervisor')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="group_penyetuju_penyesuaian" model="res.groups">
+        <field name="name">Penyetuju Penyesuaian Stok</field>
+        <field name="category_id" ref="warung_insinyur.module_category_warung_insinyur"/>
+        <field name="users" eval="[(4, ref('warung_insinyur.user_supervisor')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>
